@@ -1,0 +1,5 @@
+class Routes {
+  static const loginRoute = "/login";
+  static const SignupRoute="/Signup";
+  static const assignmentDetailsRoute = "/assignmentDetails";
+}
