@@ -1,9 +1,6 @@
-
 import 'package:carrentalsystem/registerPage.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
-
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -35,19 +32,18 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Center(
                 child: Text(
-                  "Login Now",
+                  "Welcome Back",
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
               ),
-             
               SizedBox(height: 50),
               Text("Email"),
               TextFormField(
                 decoration: InputDecoration(
                   hintText: "Email Address",
                   border: OutlineInputBorder(),
-                  filled: true, 
-                  fillColor: Colors.grey[200], 
+                  filled: true,
+                  fillColor: Colors.grey[200],
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty || !value.contains('@')) {
@@ -59,19 +55,21 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 10),
               Text("Password"),
               TextFormField(
-                obscureText: _obscurePassword, 
+                obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   hintText: "New Password",
                   border: OutlineInputBorder(),
-                  filled: true, 
-                  fillColor: Colors.grey[200], 
+                  filled: true,
+                  fillColor: Colors.grey[200],
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                     onPressed: () {
                       setState(() {
-                        _obscurePassword = !_obscurePassword; 
+                        _obscurePassword = !_obscurePassword;
                       });
                     },
                   ),
@@ -102,12 +100,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   RichText(
                     text: TextSpan(
-                      style: TextStyle(color: Colors.black), 
+                      style: TextStyle(color: Colors.black),
                       children: [
                         TextSpan(
                           text: "Forgot Password?",
                           style: TextStyle(
-                            color: Colors.green, 
+                            color: Colors.orange,
                             fontWeight: FontWeight.bold,
                           ),
                           recognizer: TapGestureRecognizer()
@@ -128,10 +126,10 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 10),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
+                  backgroundColor: Colors.orange,
                   minimumSize: Size(double.infinity, 50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8), 
+                    borderRadius: BorderRadius.circular(8),
                   ),
                 ),
                 onPressed: () {
@@ -147,8 +145,29 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: Colors.white),
                 ),
               ),
-              SizedBox(height: 10),
-              Center(child: Text("Or")),
+              SizedBox(
+                height: 18,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Divider(
+                      thickness: 1, // Adjust thickness
+                      color: Colors.grey, // Change color if needed
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Text("Or"),
+                  ),
+                  Expanded(
+                    child: Divider(
+                      thickness: 1,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
               SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -157,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onTap: () {
                       // Implement Google login logic
                     },
-                    child: Image.asset('assets/images/gp.png', width: 50), 
+                    child: Image.asset('assets/images/gp.png', width: 30),
                   ),
                   SizedBox(width: 10),
                 ],
@@ -166,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Center(
                 child: RichText(
                   text: TextSpan(
-                    style: TextStyle(color: Colors.black), 
+                    style: TextStyle(color: Colors.black),
                     children: [
                       TextSpan(
                         text: "Don't Have An Account? ",
@@ -175,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextSpan(
                         text: "Register",
                         style: TextStyle(
-                          color: Colors.green,
+                          color: Colors.orange,
                           fontWeight: FontWeight.bold,
                         ),
                         recognizer: TapGestureRecognizer()
@@ -183,7 +202,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => RegisterScreen()), 
+                                  builder: (context) => RegisterScreen()),
                             );
                           },
                       ),

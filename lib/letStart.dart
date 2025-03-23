@@ -1,4 +1,6 @@
+import 'package:carrentalsystem/loginpage.dart';
 import 'package:carrentalsystem/registerPage.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 
@@ -77,9 +79,20 @@ class HomeScreen extends StatelessWidget {
                   style: TextStyle(color: Colors.black, fontSize: 15),
                   children: [
                     TextSpan(
-                      text: "Log In",
-                      style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
-                    ),
+                        text: "Log In",
+                        style: TextStyle(
+                          color: Colors.orange,
+                          decoration: TextDecoration.underline,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => LoginScreen()),
+                            );
+                          },
+                      ),
                   ],
                 ),
               ),

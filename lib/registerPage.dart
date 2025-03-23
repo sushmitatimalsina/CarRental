@@ -1,8 +1,6 @@
-
 import 'package:carrentalsystem/loginpage.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
 
 class RegisterScreen extends StatefulWidget {
   @override
@@ -12,7 +10,7 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _agreeToTerms = false;
-  bool _obscurePassword = true; 
+  bool _obscurePassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +32,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             children: [
               Center(
                 child: Text(
-                  "Register Now",
+                  "Create Accounts",
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -131,8 +129,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       color: Colors.white),
                 ),
               ),
-              SizedBox(height: 10),
-              Center(child: Text("Or")),
+              SizedBox(
+                height: 18,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Divider(
+                      thickness: 1, // Adjust thickness
+                      color: Colors.grey, // Change color if needed
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Text("Or"),
+                  ),
+                  Expanded(
+                    child: Divider(
+                      thickness: 1,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
               SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -141,38 +160,38 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onTap: () {
                       // Implement Google login logic
                     },
-                    child: Image.asset('assets/images/gp.png', width: 40),
+                    child: Image.asset('assets/images/gp.png', width: 30),
                   ),
                 ],
               ),
               SizedBox(height: 10),
-        Center(
-  child: RichText(
-    text: TextSpan(
-      style: TextStyle(color: Colors.black), 
-      children: [
-        TextSpan(
-          text: "Already Have An Account? ", 
-        ),
-        TextSpan(
-          text: "Log In", 
-          style: TextStyle(
-            color: Colors.green, 
-            decoration: TextDecoration.underline, 
-          ),
-          recognizer: TapGestureRecognizer()
-            ..onTap = () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => LoginScreen()), 
-              );
-            },
-        ),
-      ],
-    ),
-  ),
-),
-
+              Center(
+                child: RichText(
+                  text: TextSpan(
+                    style: TextStyle(color: Colors.black),
+                    children: [
+                      TextSpan(
+                        text: "Already Have An Account? ",
+                      ),
+                      TextSpan(
+                        text: "Log In",
+                        style: TextStyle(
+                          color: Colors.orange,
+                          decoration: TextDecoration.underline,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => LoginScreen()),
+                            );
+                          },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
