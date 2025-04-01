@@ -1,6 +1,11 @@
+import 'package:carrentalsystem/Core/util/route_generator.dart';
 import 'package:carrentalsystem/loginpage.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
+import 'Core/util/route_const.dart';
 
 class RegisterScreen extends StatefulWidget {
   @override
@@ -11,6 +16,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
+  String? email, password, name;
 
   @override
   Widget build(BuildContext context) {
@@ -116,9 +122,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {
-                  if (_formKey.currentState!.validate() && _agreeToTerms) {
-                    // Proceed with registration logic
+                onPressed: () async {
+                  if (_formKey.currentState!.validate()) {
+                    var data = {
+                      "name": name,
+                      "email": email,
+                      "password": password,
+                    };
+                    try {
+                      FirebaseFirestore firestore = FirebaseFirestore.instance;
+                      await firestore.collection("Register").add(data);
+
+                      RouteGenerator.navigateToPage(context, Routes.loginRoute);
+                    } catch (e) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text("Failed !")),
+                      );
+                    }
                   }
                 },
                 child: Text(

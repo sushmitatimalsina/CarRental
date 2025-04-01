@@ -1,5 +1,6 @@
 import 'package:carrentalsystem/firebase_options.dart';
 import 'package:carrentalsystem/homePage.dart';
+import 'package:carrentalsystem/registerPage.dart';
 import 'package:carrentalsystem/splash_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const Homepage(),
+      home: RegisterScreen(),
     );
   }
 }
