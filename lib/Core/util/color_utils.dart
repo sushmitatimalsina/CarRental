@@ -1,4 +1,4 @@
 import 'package:flutter/material.dart';
 
-const Color primaryColor=Color(0xff000);
+const Color primaryColor=Colors.orange;
 const Color backgroundColor=Colors.white;

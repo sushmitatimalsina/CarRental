@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class Loader {
-  backdropFilter(context) {
+ static backdropFilter(context) {
     return Center(
       child: SizedBox(
         height: MediaQuery.of(context).size.height,
@@ -16,7 +16,7 @@ class Loader {
             child: Stack(
               children: [
                 const Center(
-                  child: SpinKitCircle(color: primaryColor)
+                  child: SpinKitCircle(color: Colors.orange)
                 ),
                 Container(
                   height: MediaQuery.of(context).size.height,
