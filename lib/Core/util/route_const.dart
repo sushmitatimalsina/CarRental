@@ -3,4 +3,6 @@ class Routes {
   static const SignupRoute="/Signup";
   static const assignmentDetailsRoute = "/assignmentDetails";
   static const carDetailsRoute="/carDetailsRoute";
+  static const HomepageRoute="/Homepage";
+
 }

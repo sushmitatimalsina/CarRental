@@ -1,4 +1,7 @@
+import 'package:carrentalsystem/Core/util/route_const.dart';
+import 'package:carrentalsystem/Core/util/route_generator.dart';
 import 'package:carrentalsystem/registerPage.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -10,7 +13,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _rememberMe = false;
-  bool _obscurePassword = true; // Track password visibility
+  bool _obscurePassword = true; 
+   String? email, password;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +43,10 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 50),
               Text("Email"),
               TextFormField(
+                 onChanged: (value) {
+                    email= value;
+                  },
+
                 decoration: InputDecoration(
                   hintText: "Email Address",
                   border: OutlineInputBorder(),
@@ -55,6 +63,9 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 10),
               Text("Password"),
               TextFormField(
+                onChanged: (value) {
+                    password= value;
+                  },
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   hintText: "New Password",
@@ -132,9 +143,26 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    // Proceed with login logic
+                    FirebaseFirestore firestore=FirebaseFirestore.instance;
+                    await firestore
+
+                    .collection("Register")
+                    .where("email",isEqualTo: email)
+                    .where("password",isEqualTo: password)
+                    .get()
+                    .then((value) {
+                      if (value.docs.isNotEmpty) {
+                       const snackBar= SnackBar(
+                        content: Text('Logged in successfully'));
+                        ScaffoldMessenger.of(context)
+                        .showMaterialBanner(snackBar);
+                        RouteGenerator.navigateToPage(
+                          context, Routes.HomepageRoute);
+                      }
+                    },
+                    );
                   }
                 },
                 child: Text(

@@ -18,29 +18,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
   String? email, password, name;
-  bool loader=false;
+  bool loader = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
         backgroundColor: Colors.white,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back),
+            onPressed: () => Navigator.pop(context),
+          ),
         ),
-      ),
-      body: Stack(
-        children: [
-          ui(),
-          loader ? Loader.backdropFilter(context) : const SizedBox(),
-        ],
-      )
-    );
+        body: Stack(
+          children: [
+            ui(),
+            loader ? Loader.backdropFilter(context) : const SizedBox(),
+          ],
+        ));
   }
-  ui()=>SingleChildScrollView(
-    child: Padding(
+
+  ui() => SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Form(
             key: _formKey,
@@ -56,9 +56,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 SizedBox(height: 20),
                 Text("Name"),
                 TextFormField(
-                 onChanged: (value) {
-                   name=value;
-                 },
+                  onChanged: (value) {
+                    name = value;
+                  },
                   decoration: InputDecoration(
                     hintText: "Full Name",
                     border: OutlineInputBorder(),
@@ -74,14 +74,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Text("Email"),
                 TextFormField(
                   onChanged: (value) {
-                    email=value;
+                    email = value;
                   },
                   decoration: InputDecoration(
                     hintText: "Email Address",
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty || !value.contains('@')) {
+                    if (value == null ||
+                        value.isEmpty ||
+                        !value.contains('@')) {
                       return 'Please enter a valid email';
                     }
                     return null;
@@ -91,7 +93,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Text("Password"),
                 TextFormField(
                   onChanged: (value) {
-                    password=value;
+                    password = value;
                   },
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
@@ -144,35 +146,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   onPressed: () async {
                     if (_formKey.currentState!.validate()) {
-                        setState(() {
-                        loader=true;
+                      setState(() {
+                        loader = true;
                       });
-                    Future.delayed(Duration(seconds: 5),()async{
-                        
-                      var data = {
-                        "name": name,
-                        "email": email,
-                        "password": password,
-                      };
-    
-    
-                      try {
-                        FirebaseFirestore firestore = FirebaseFirestore.instance;
-                        await firestore.collection("Register").add(data);
-                         setState(() {
-                           loader=false;
-                         });
-                        RouteGenerator.navigateToPage(context, Routes.loginRoute);
-                      } catch (e) {
-                        setState(() {
-                           loader=false;
-                         });
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Failed !")),
-                        );
-                      }
-    
-                    });
+                      Future.delayed(Duration(seconds: 5), () async {
+                        var data = {
+                          "name": name,
+                          "email": email,
+                          "password": password,
+                        };
+
+                        try {
+                          FirebaseFirestore firestore =
+                              FirebaseFirestore.instance;
+                          await firestore.collection("Register").add(data);
+                          setState(() {
+                            loader = false;
+                          });
+                          RouteGenerator.navigateToPage(
+                              context, Routes.loginRoute);
+                        } catch (e) {
+                          setState(() {
+                            loader = false;
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Failed !")),
+                          );
+                        }
+                      });
                     }
                   },
                   child: Text(
@@ -250,5 +251,5 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
           ),
         ),
-  );
+      );
 }
