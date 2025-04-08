@@ -1,381 +1,253 @@
 
 import 'package:carrentalsystem/Core/util/color_utils.dart';
-import 'package:carrentalsystem/Core/util/route_const.dart';
-import 'package:carrentalsystem/Core/util/route_generator.dart';
-import 'package:carrentalsystem/chatPage.dart';
-import 'package:carrentalsystem/historyPage.dart';
-import 'package:carrentalsystem/profilePage.dart';
-import 'package:carrentalsystem/widgets/customTextFormField.dart';
-import 'package:carrentalsystem/widgets/string_const.dart';
+import 'package:carrentalsystem/Core/util/display_snackbar.dart';
+import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/model/car.dart';
+import 'package:carrentalsystem/widgets/customText.dart';
+import 'package:carrentalsystem/widgets/custom_caroverview_container.dart';
+import 'package:carrentalsystem/widgets/custom_elevatedbutton.dart';
+import 'package:carrentalsystem/widgets/custom_icon_button.dart';
+import 'package:carrentalsystem/widgets/custom_icons.dart';
+import 'package:carrentalsystem/widgets/custom_searchbar.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class Homepage extends StatefulWidget {
-  const Homepage({super.key});
+class Home extends StatefulWidget {
+  const Home({super.key});
 
   @override
-  State<Homepage> createState() => _HomepageState();
+  State<Home> createState() => _HomeState();
 }
 
-class _HomepageState extends State<Homepage> {
-  List<Brand> brandItems = [
-    Brand(image: "assets/images/bmw.jpg", name: "BMW"),
-    Brand(image: "assets/images/audi.png", name: "Audi"),
-    Brand(image: "assets/images/lexus.png", name: "Lexus"),
-    Brand(image: "assets/images/ferrari.png", name: "Ferrari"),
-    Brand(image: "assets/images/tesla.png", name: "Tesla"),
-    Brand(image: "assets/images/mercedes.jpg", name: "Mercedes"),
-    Brand(image: "assets/images/bmwlogo.jpg", name: "BMW"),
-    Brand(image: "assets/images/ferrari.png", name: "Ferrari"),
-  ];
-  List<Widget> widgetList = [
-    Homepage(),
-    Historypage(),
-    Chatpage(),
-    Profilepage ()
-  ];
-  final List<Map<String, dynamic>> cars = [
-    {
-      'logo': 'assets/images/audi.png',
-      'image': 'assets/images/audi_car.jpg',
-      'name': 'Audi Q7 Quattro',
-      'price': "\$128/day",
-      // 'content':" 90L manual people",
-      'isFavorited': false
-    },
-    {
-      'logo': 'assets/images/mercedes.jpg',
-      'image': 'assets/images/mercedes_car.jpg',
-      'name': 'Mercedes-Benz....     ',
-      'price': "\$88/day",
-      // 'content':" 80L Manual people",
-      'isFavorited': false
-    },
-    {
-      'logo': 'assets/images/bmwlogo.jpg',
-      'image': 'assets/images/bmw.jpg',
-      'name': 'BMW....  ',
-      'price': "\$128/day",
-      // 'content':" 120L manual people",
-      'isFavorited': false,
-    },
-    {
-      'logo': 'assets/images/tesla.png',
-      'image': 'assets/images/teslCar.jpg',
-      'name': 'Tesla Model S',
-      // 'content':" 350V Autopilot people",
-      'price': "\$120/day",
-      'isFavorited': false,
-    },
-    {
-      'logo': 'assets/images/audi.png',
-      'image': 'assets/images/audi_car.jpg',
-      'name': 'Audi Q7 Quattro',
-      'price': "\$128/day",
-      // 'content':" 90L manual people",
-      'isFavorited': false
-    },
-    {
-      'logo': 'assets/images/bmwlogo.jpg',
-      'image': 'assets/images/bmw.jpg',
-      'name': 'BMW....  ',
-      'price': "\$128/day",
-      // 'content':" 120L manual people",
-      'isFavorited': false,
-    },
-  ];
+class _HomeState extends State<Home> {
+ List<Car> carsList = [];
+  bool loader = false;
 
-  int _selectedIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    fetchCarDetails();
+  }
 
+  void fetchCarDetails() {
+    setState(() {
+      loader = true;
+    });
+
+    FirebaseFirestore firestore = FirebaseFirestore.instance;
+
+    firestore.collection("cars").get().then((value) {
+      if (value.docs.isNotEmpty) {
+        setState(() {
+         carsList = value.docs.map((doc) => Car.fromJson(doc.data())).toList();
+          //value.docs get the list of json data from collection named cars
+         // value.docs[0].data()  gets value odf 0 index in json format
+         // we have multiple value sp we  used for each loop
+         //here is the for each loop like value.docs.map((doc)=>Car.fromJson(doc.data())).toList());
+         //in above loop value.docs contains list of json of cars collection
+         //doc is the name of variable
+         //in doc.data() we have the value of 0 index of value.docs list which contain data in json format
+         // by usnig CAR.fromJson fucntion we convert json format data to object of class named Car
+         //so out carlist contains the list of objects of car class
+
+
+          loader = false;
+        });
+      } else {
+        setState(() {
+          loader = false;
+        });
+        DisplaySnackbar.show(context, "No values");
+      }
+    }).catchError((e) {
+      setState(() {
+        loader = false;
+      });
+      DisplaySnackbar.show(context, e.toString());
+    });
+  }
+
+
+
+  List<TopBrandCars> topBrandsCarsList=[
+TopBrandCars(
+  "https://thumbs.dreamstime.com/b/logo-bmw-formato-ai-aviable-di-vettore-colore-dell-automobile-239595216.jpg",
+   "BMW"),
+   TopBrandCars(
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2WazG9ogzCX-edCo-gI8grlP6RMHwR7otmg&s",
+   "Audi"),
+   TopBrandCars(
+  "https://i.pinimg.com/736x/92/cb/cb/92cbcbe29a015a8452a731a284fa9e29.jpg",
+   "Lexus"),
+   TopBrandCars(
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQC7XzIu18WCc5zaiQUIwR_SLzdiUzRhdhuQ&s",
+   "Tesla"),
+   TopBrandCars(
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-gXdqyv0g-IYu2AhbDJLMGnauaBnKlwOIA&s",
+   "Mercedes"),
+   TopBrandCars(
+  "https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg",
+   "Toyota"),
+
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: backgroundColor,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(locationStr, style: TextStyle(color: Colors.grey, fontSize: 14)),
-            Row(
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.location_on, color: Colors.orange, size: 30),
-                Text(country,
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-              ],
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.notifications,
-                color: Color.fromARGB(255, 124, 117, 114)),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: hintText,
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12.0),
-                  borderSide: BorderSide.none,
-                ),
-                fillColor: Colors.grey[200],
-                filled: true,
-              ),
-            ),
-            SizedBox(height: 20),
-            Text(
-              Topbrands,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            SizedBox(
-              height: 120,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: brandItems.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Column(
+                Row(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 80,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            color: Color.fromARGB(255, 215, 215, 206),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(
-                                5.0), // Padding for logo inside container
-                            child: Image.asset(
-                              brandItems[index].image ?? "",
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 5),
-                        Text(
-                          brandItems[index].name ?? "Invalid",
-                          style: TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.bold),
-                        ),
+                        CustomText(data: locationStr,
+                        fontSize: 18,),
+                        Row(
+                          children: [
+                            CustomIcons(
+                              icon: Icons.location_on_outlined,
+                              color: primaryColor,
+                              ),
+                              CustomText(data: "New York, USA",
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,)
+                          ],
+                        )
+
                       ],
                     ),
-                  );
-                },
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  popularcarstr,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    Spacer(),
+                    CircleAvatar(
+                      radius: 25,
+                      backgroundColor: greyColor,
+                      child: CircleAvatar(
+                        radius: 23,
+                        backgroundColor: Colors.white,
+                        child: CustomIconButton(onPressed: (){},
+                         icon: Icons.notifications_none_outlined,
+                         color: greyColor,),
+                      ),
+                    )
+                  ],
                 ),
-                Text(
-                  seeAllstr,
-                  style: TextStyle(fontSize: 20, color: primaryColor),
-                )
+                Padding(
+                  padding: const EdgeInsets.only(top: 20, bottom: 10),
+                  child: Row(
+                    children: [
+                     Flexible(
+                      flex: 6,
+                       child: CustomSearchbar(
+                        hintText: searchCarBarStr,
+                       ),
+                     ),
+                     SizedBox(
+                      width: MediaQuery.of(context).size.width*0.05,
+                     ),
+                     Expanded(
+                       child: CustomElevatedbutton(
+                        onPressed: () {
+                          print("Filter button pressed");
+                          },
+                        child: CustomIcons(
+                          icon: Icons.filter_list_alt
+                          )
+                          ),
+                     )
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomText(
+                  data: topBrandsStr,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  ),
+                  SizedBox(
+                  height: 10,
+                ),
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height*0.13,
+                    width: MediaQuery.of(context).size.width,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: topBrandsStr.length,
+                      itemBuilder: (context,index){
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        children: [
+                          CircleAvatar(
+                            radius: 35,
+                            backgroundColor:const Color.fromARGB(97, 223, 176, 176) ,
+                            child: Image.network(topBrandsCarsList[index].image),
+                          ),
+                          SizedBox(
+                            height: 2,
+                          ),
+                          CustomText(
+                            data: topBrandsCarsList[index].name
+                            )
+                        ],
+                      ),
+                    );
+                      }
+                      ),
+                  ),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  Row(
+                    children: [
+                      CustomText(data: popularCarStr,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,),
+                      Spacer(),
+                      CustomText(data: seeAllStr,
+                      fontSize: 22,
+                      color: primaryColor,)
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.47,
+                    child: ListView.builder(
+                      itemCount: carsList.length,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (context,index){
+                    return CustomCarOverviewContainer(
+                      logoUrl:"https://assets.designhill.com/design-blog/wp-content/uploads/2024/02/4.jpg",
+                       carImageUrl: "https://cdn.globalcarsbrands.com/wp-content/uploads/2022/01/Danish-Car-Brands.jpg",
+                     carName: carsList[index].carName ?? "car name", 
+                                               rating: "4.5",
+                          fuelCapacity: carsList[index].fuelCapacity ?? "",
+                          carType: carsList[index].carType ?? "",
+                          numberOfPeople: carsList[index].passengerCapacity ?? "",
+                          price: carsList[index].rentPrice ?? "",
+);
+                    }
+                    ),
+                  )
               ],
             ),
-            SizedBox(
-              height: 370,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: cars.length,
-                itemBuilder: (context, index) {
-                  bool isFavorited = cars[index]['isFavorited'];
-                  return Container(
-                    width: 300, // Adjust width for each card
-                    margin: EdgeInsets.only(right: 10),
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10)),
-                      elevation: 5,
-                      child: Padding(
-                        padding: EdgeInsets.all(10),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                // Car Logo
-                                Image.asset(
-                                  cars[index]['logo']!,
-                                  width: 50,
-                                  height: 50,
-                                  fit: BoxFit.contain,
-                                ),
-                                IconButton(
-                                  icon: Icon(
-                                    isFavorited
-                                        ? Icons.favorite
-                                        : Icons.favorite_border,
-                                    color:
-                                        isFavorited ? Colors.red : Colors.grey,
-                                  ),
-                                  iconSize:
-                                      20, // Reduce icon size to fit better
-                                  onPressed: () {
-                                    setState(() {
-                                      cars[index]['isFavorited'] = !isFavorited;
-                                    });
-                                  },
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: 5),
-                                  Image.asset(
-                                    cars[index]['image']!,
-                                    height: 100,
-                                    width: double.infinity,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Center(
-                                          child: Text(
-                                            cars[index]['name']!,
-                                            style: TextStyle(
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text("4.5"),
-                                          IconButton(
-                                            icon: Icon(
-                                              isFavorited
-                                                  ? Icons.star
-                                                  : Icons.star_border,
-                                              color: isFavorited
-                                                  ? Colors.yellow
-                                                  : Colors.grey,
-                                            ),
-                                            onPressed: () {
-                                              setState(() {
-                                                cars[index]['isFavorited'] =
-                                                    !(cars[index]
-                                                        ['isFavorited']);
-                                              });
-                                            },
-                                          ),
-                                        ],
-                                      )
-                                    ],
-                                  ),
-                                  SizedBox(height: 5),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      Icon(Icons.local_gas_station_sharp),
-                                      Text("90L"),
-                                      Icon(Icons.directions_car),
-                                      Text("Manual"),
-                                      Icon(Icons.people_outline_outlined),
-                                      Text("people"),
-                                    ],
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      children: const [
-                                        Expanded(child: Divider()),
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        Text(
-                                          cars[index]['price']!,
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.5,
-                                          child: CustomButton(
-                                            backgroundColor: primaryColor,
-                                            child: Text(
-                                              rentstr,
-                                              style: TextStyle(
-                                                  fontSize: 22,
-                                                  color: Colors.white),
-                                            ),
-                                            onPressed: () {
-                                              RouteGenerator.navigateToPage(
-                                                  context,
-                                                  Routes.carDetailsRoute);
-                                            },
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: const Color.fromARGB(255, 244, 100, 4),
-        unselectedItemColor: Colors.grey,
-        currentIndex: _selectedIndex,
-        onTap: (value) {
-          setState(() {
-            _selectedIndex = value;
-          });
-        },
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.directions_car), label: 'Cars'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
       ),
     );
   }
 }
 
-class Brand {
-  String? name, image;
-  Brand({required this.image, required this.name});
+class TopBrandCars {
+  String image;
+  String name;
+  TopBrandCars(this.image, this.name);
 }

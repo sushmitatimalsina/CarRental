@@ -1,103 +1,86 @@
-import 'package:carrentalsystem/loginpage.dart';
-import 'package:carrentalsystem/registerPage.dart';
-import 'package:flutter/gestures.dart';
+import 'package:carrentalsystem/Core/util/color_utils.dart';
+import 'package:carrentalsystem/Core/util/route_const.dart';
+import 'package:carrentalsystem/Core/util/route_generator.dart';
+import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/widgets/customText.dart';
+import 'package:carrentalsystem/widgets/custom_elevatedbutton.dart';
+import 'package:carrentalsystem/widgets/custom_inkwell.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+class GetStarted extends StatefulWidget {
+  const GetStarted({super.key});
 
-void main() {
-  runApp(Letstart());
-}
-
-class Letstart extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
-    );
-  }
+  State<GetStarted> createState() => _GetStartedState();
 }
 
-class HomeScreen extends StatelessWidget {
+class _GetStartedState extends State<GetStarted> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[200],
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: SizedBox(
-                height: 300,
-                width: 300,
-                child: Image.asset("assets/images/p1.png"),
-              ),
-            ),
-            SizedBox(height: 20),
-            Text(
-              "Let’s Get Started",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 10),
-            Text(
-              "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
-            ),
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                // Navigate to RegisterScreen
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => RegisterScreen()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orange,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: 80,
                 ),
-                minimumSize: Size(double.infinity, 50),
-              ),
-              child: Text("Register", style: TextStyle(color: Colors.white, fontSize: 20)),
-            ),
-            SizedBox(height: 10),
-            TextButton(
-              onPressed: () {},
-              child: RichText(
-                text: TextSpan(
-                  text: "Already have an account? ",
-                  style: TextStyle(color: Colors.black, fontSize: 15),
+                Image.asset(letsStartImagePath),
+                SizedBox(
+                  height: 60,
+                ),
+                CustomText(
+                  data: getStartedTitleStr,
+                  fontSize: 30,
+                ),
+                SizedBox(
+                  height: 25,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: CustomText(
+                    data: getStartedSubTitleStr,
+                  ),
+                ),
+                SizedBox(
+                  height: 30,
+                ),
+                CustomElevatedbutton(
+                    onPressed: () {
+                      RouteGenerator.navigateToPage(
+                          context, Routes.signupRoute);
+                    },
+                    child: Text(
+                      registerStr,
+                      style: TextStyle(color: backgroundColor),
+                    )),
+                SizedBox(
+                  height: 30,
+                ),
+                Row(
                   children: [
-                    TextSpan(
-                        text: "Log In",
-                        style: TextStyle(
-                          color: Colors.orange,
-                          decoration: TextDecoration.underline,
-                        ),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => LoginScreen()),
-                            );
-                          },
+                    Spacer(),
+                    CustomText(data: alreadyHaveAccountStr),
+                    CustomInkwell(
+                      child: CustomText(
+                        data: loginStr,
+                        color: primaryColor,
                       ),
+                      onTap: () {
+                        RouteGenerator.navigateToPage(
+                            context, Routes.loginRoute);
+                      },
+                    ),
+                    Spacer(),
                   ],
-                ),
-              ),
+                )
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

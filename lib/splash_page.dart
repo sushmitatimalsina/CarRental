@@ -1,6 +1,9 @@
-import 'package:carrentalsystem/letStart.dart';
+
+import 'package:carrentalsystem/Core/util/route_const.dart';
+import 'package:carrentalsystem/Core/util/route_generator.dart';
+import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
- 
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,40 +14,25 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   @override
+
   void initState() {
     super.initState();
-
-    Future.delayed(const Duration(seconds: 5), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => Letstart()),
-      );
+    // Navigate to next screen after 3 seconds
+    Future.delayed(const Duration(seconds: 2), () {
+      RouteGenerator.navigateToPage(context, Routes.getStartedRoute);
     });
   }
-
-  @override
+  
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(""),
-          Center(
-            child: SizedBox(
-                height: 300,
-                width: 300,
-                child: Image.asset("assets/images/rental.png")),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(bottom: 30),
-            child: Text(
-              "version 1.0.0",
-              style: TextStyle(fontSize: 13),
-            ),
-          )
-        ],
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(splashLogoPath, 
+            width: MediaQuery.of(context).size.width*0.75,)
+          ],
+        ),
       ),
     );
   }

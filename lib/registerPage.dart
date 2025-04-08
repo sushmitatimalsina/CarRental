@@ -1,253 +1,240 @@
+import 'package:carrentalsystem/Core/util/color_utils.dart';
+import 'package:carrentalsystem/Core/util/display_snackbar.dart';
+import 'package:carrentalsystem/Core/util/hide_keyBoard.dart';
+import 'package:carrentalsystem/Core/util/route_const.dart';
 import 'package:carrentalsystem/Core/util/route_generator.dart';
 import 'package:carrentalsystem/Core/util/spin_kit.dart';
-import 'package:carrentalsystem/loginpage.dart';
+import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/widgets/customText.dart';
+import 'package:carrentalsystem/widgets/custom_back_page.dart';
+import 'package:carrentalsystem/widgets/custom_elevatedbutton.dart';
+import 'package:carrentalsystem/widgets/custom_images_assets.dart';
+import 'package:carrentalsystem/widgets/custom_inkwell.dart';
+import 'package:carrentalsystem/widgets/custom_textformfield.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/gestures.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'Core/util/route_const.dart';
+class Signup extends StatefulWidget {
+  const Signup({super.key});
 
-class RegisterScreen extends StatefulWidget {
   @override
-  _RegisterScreenState createState() => _RegisterScreenState();
+  State<Signup> createState() => _SignupState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _SignupState extends State<Signup> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailAddressController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  bool _agreeToTerms = false;
-  bool _obscurePassword = true;
-  String? email, password, name;
   bool loader = false;
-
+  bool visible = false;
+  bool isTermsAndConditionedAgreed = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
-        body: Stack(
-          children: [
-            ui(),
-            loader ? Loader.backdropFilter(context) : const SizedBox(),
-          ],
-        ));
+      body: Stack(
+        children: [
+          ui(),
+          loader ? Loader.backdropFilter(context) : const SizedBox(),
+        ],
+      ),
+    );
   }
 
-  ui() => SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Text(
-                    "Create Accounts",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+  Widget ui() => SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomBackPageIcon(),
+                  SizedBox(height: 20),
+                  Center(
+                    child: CustomText(
+                      data: createAccountStr,
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                SizedBox(height: 20),
-                Text("Name"),
-                TextFormField(
-                  onChanged: (value) {
-                    name = value;
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Full Name",
-                    border: OutlineInputBorder(),
+                  SizedBox(height: 10),
+                  CustomText(
+                    data: nameStr,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter your name';
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 10),
-                Text("Email"),
-                TextFormField(
-                  onChanged: (value) {
-                    email = value;
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Email Address",
-                    border: OutlineInputBorder(),
+                  CustomTextformfield(
+                    controller: _nameController,
+                    labelText: namePlaceStr,
+                    validator: (p0) {
+                      if (p0 == null || p0.isEmpty) {
+                        return validateNamestr;
+                      } else if (!nameRegex.hasMatch(p0)) {
+                        return validateNameRegxStr;
+                      }
+                      return null;
+                    },
                   ),
-                  validator: (value) {
-                    if (value == null ||
-                        value.isEmpty ||
-                        !value.contains('@')) {
-                      return 'Please enter a valid email';
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 10),
-                Text("Password"),
-                TextFormField(
-                  onChanged: (value) {
-                    password = value;
-                  },
-                  obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    hintText: "New Password",
-                    border: OutlineInputBorder(),
+                  SizedBox(height: 10),
+                  CustomText(
+                    data: emailAddressStr,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  CustomTextformfield(
+                    controller: _emailAddressController,
+                    labelText: emailAddressPlaceStr,
+                    validator: (p0) {
+                      if (p0 == null || p0.isEmpty) {
+                        return validateEmailAddressStr;
+                      } else if (!emailRegex.hasMatch(p0)) {
+                        return validateEmailAddressRegexStr;
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: 10),
+                  CustomText(
+                    data: passwordStr,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  CustomTextformfield(
+                    obscureText: visible ? false : true,
+                    controller: _passwordController,
+                    labelText: passwordPlaceStr,
+                    validator: (p0) {
+                      if (p0 == null || p0.isEmpty) {
+                        return validatePasswordStr;
+                      } else if (!passwordRegex.hasMatch(p0)) {
+                        return validatePasswordRegexStr;
+                      }
+                      return null;
+                    },
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
                       onPressed: () {
                         setState(() {
-                          _obscurePassword = !_obscurePassword;
+                          visible = !visible;
                         });
                       },
+                      icon: visible
+                          ? Icon(Icons.visibility_outlined)
+                          : Icon(Icons.visibility_off_outlined),
                     ),
                   ),
-                  validator: (value) {
-                    if (value == null || value.length < 6) {
-                      return 'Password must be at least 6 characters';
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 10),
-                Row(
-                  children: [
-                    Checkbox(
-                      value: _agreeToTerms,
-                      onChanged: (value) {
-                        setState(() {
-                          _agreeToTerms = value!;
-                        });
-                      },
-                    ),
-                    Expanded(
-                      child: Text("I agree to the terms & conditions"),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    minimumSize: Size(double.infinity, 50),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  onPressed: () async {
-                    if (_formKey.currentState!.validate()) {
-                      setState(() {
-                        loader = true;
-                      });
-                      Future.delayed(Duration(seconds: 5), () async {
-                        var data = {
-                          "name": name,
-                          "email": email,
-                          "password": password,
-                        };
-
-                        try {
-                          FirebaseFirestore firestore =
-                              FirebaseFirestore.instance;
-                          await firestore.collection("Register").add(data);
+                  SizedBox(height: 15),
+                  Row(
+                    children: [
+                      Spacer(),
+                      Checkbox(
+                        value: isTermsAndConditionedAgreed,
+                        onChanged: (bool? value) {
                           setState(() {
-                            loader = false;
+                            isTermsAndConditionedAgreed = value! ? true : false;
                           });
+                        },
+                      ),
+                      CustomText(data: agreeTermsAndConditionStr),
+                      Spacer(),
+                    ],
+                  ),
+                  SizedBox(height: 15),
+                  CustomElevatedbutton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        if (!isTermsAndConditionedAgreed) {
+                          DisplaySnackbar.show(
+                            context,
+                            notAgreedToTermsAndConditionsMessage,
+                          );
+                          HideKeyboard.hideKeyboard(context);
+                          return;
+                        }
+                        HideKeyboard.hideKeyboard(context);
+                        setState(() {
+                          loader = true;
+                        });
+                        Future.delayed(const Duration(seconds: 2), () async {
+                          var data = {
+                            "name": _nameController.text.trim(),
+                            "email": _emailAddressController.text.trim(),
+                            "password": _passwordController.text.trim(),
+                          };
+                          try {
+                            FirebaseFirestore firestore =
+                                FirebaseFirestore.instance;
+                            await firestore.collection("Register").add(data);
+                            setState(() {
+                              loader = false;
+                            });
+                            RouteGenerator.navigateToPage(
+                              context,
+                              Routes.loginRoute,
+                            );
+                            DisplaySnackbar.show(
+                                context, signupSuccessfullyStr);
+                          } catch (e) {
+                            setState(() {
+                              loader = false;
+                            });
+                            DisplaySnackbar.show(context, failedStr);
+                          }
+                        });
+                      }
+                    },
+                    child: Text(registerStr,
+                        style: TextStyle(color: Colors.white)),
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(child: Divider()),
+                      Text("Or"),
+                      Expanded(child: Divider()),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      CustomElevatedbutton(
+                        onPressed: () {},
+                        width: MediaQuery.of(context).size.width * 0.25,
+                        backgroundColor: Colors.white,
+                        child: CustomImageAssets(name: googleLogoPath),
+                      ),
+                      CustomElevatedbutton(
+                        onPressed: () {},
+                        width: MediaQuery.of(context).size.width * 0.25,
+                        backgroundColor: Colors.white,
+                        child: CustomImageAssets(
+                          name: facebookLogoPath,
+                          height: 40,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Spacer(),
+                      CustomText(data: alreadyHaveAccountStr),
+                      CustomInkwell(
+                        child: CustomText(data: loginStr, color: primaryColor),
+                        onTap: () {
                           RouteGenerator.navigateToPage(
                               context, Routes.loginRoute);
-                        } catch (e) {
-                          setState(() {
-                            loader = false;
-                          });
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Failed !")),
-                          );
-                        }
-                      });
-                    }
-                  },
-                  child: Text(
-                    "Register",
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                        color: Colors.white),
-                  ),
-                ),
-                SizedBox(
-                  height: 18,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Divider(
-                        thickness: 1, // Adjust thickness
-                        color: Colors.grey, // Change color if needed
+                        },
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text("Or"),
-                    ),
-                    Expanded(
-                      child: Divider(
-                        thickness: 1,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        // Implement Google login logic
-                      },
-                      child: Image.asset('assets/images/gp.png', width: 30),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                Center(
-                  child: RichText(
-                    text: TextSpan(
-                      style: TextStyle(color: Colors.black),
-                      children: [
-                        TextSpan(
-                          text: "Already Have An Account? ",
-                        ),
-                        TextSpan(
-                          text: "Log In",
-                          style: TextStyle(
-                            color: Colors.orange,
-                            decoration: TextDecoration.underline,
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => LoginScreen()),
-                              );
-                            },
-                        ),
-                      ],
-                    ),
+                      Spacer(),
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

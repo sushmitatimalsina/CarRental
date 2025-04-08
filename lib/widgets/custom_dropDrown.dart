@@ -1,32 +1,83 @@
+
+import 'package:carrentalsystem/Core/util/color_utils.dart';
+import 'package:carrentalsystem/widgets/customText.dart';
 import 'package:flutter/material.dart';
 
-class CustomDropDown extends StatelessWidget {
-  List<String>? items;
-  String? labelText;
-  String? Function(String?)? validator;
+
+class CustomDropdown extends StatefulWidget {
+  List<String> dropDownItemList;
   Function(String?)? onChanged;
-  CustomDropDown({super.key, this.items,this.labelText,this.onChanged,this.validator});
+  String? labelText;
+  String? hintText;
+  Widget? suffixIcon;
+  Widget? prefixIcon;
+  TextEditingController? controller;
+  String? Function(String?)? validator;
+  CustomDropdown(
+      {super.key,
+      required this.dropDownItemList,
+      this.onChanged,
+      this.labelText,
+      this.hintText,
+      this.suffixIcon,
+      this.prefixIcon,
+      this.controller,
+      this.validator});
+
+  @override
+  State<CustomDropdown> createState() => _CustomDropdownState();
+}
+
+class _CustomDropdownState extends State<CustomDropdown> {
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  String? hintText;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(20),
-      child: DropdownButtonFormField(
-        validator:validator ,
-        decoration: InputDecoration(
-          
-          labelText: labelText,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12)
-          )
-        ),
-          items: items
-              ?.map((e) => DropdownMenuItem(
-                    child: Text(e),
-                    value: e,
-                  ))
-              .toList(),
-          onChanged:onChanged ),
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomText(
+            data: widget.labelText!,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField(
+              dropdownColor: primaryColor,
+              focusNode: _focusNode,
+              decoration: InputDecoration(
+                  focusedBorder: const OutlineInputBorder(
+                      borderSide: BorderSide(width: 1, color: primaryColor)),
+                  prefixIcon: widget.prefixIcon,
+                  suffixIcon: widget.suffixIcon,
+                  labelText: widget.labelText,
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5))),
+              items: widget.dropDownItemList
+                  .map(
+                    (e) => DropdownMenuItem(
+                      value: e,
+                      child: CustomText(
+                        data: e,
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: widget.onChanged,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: widget.validator),
+        ],
+      ),
     );
   }
 }

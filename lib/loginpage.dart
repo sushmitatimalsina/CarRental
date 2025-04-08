@@ -1,244 +1,180 @@
+
+import 'package:carrentalsystem/Core/util/color_utils.dart';
 import 'package:carrentalsystem/Core/util/route_const.dart';
 import 'package:carrentalsystem/Core/util/route_generator.dart';
-import 'package:carrentalsystem/registerPage.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/gestures.dart';
+import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/widgets/customText.dart';
+import 'package:carrentalsystem/widgets/custom_back_page.dart';
+import 'package:carrentalsystem/widgets/custom_elevatedbutton.dart';
+import 'package:carrentalsystem/widgets/custom_images_assets.dart';
+import 'package:carrentalsystem/widgets/custom_inkwell.dart';
+import 'package:carrentalsystem/widgets/custom_textformfield.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatefulWidget {
+class Login extends StatefulWidget {
+  const Login({super.key});
+
   @override
-  _LoginScreenState createState() => _LoginScreenState();
+  State<Login> createState() => _LoginState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginState extends State<Login> {
+  final TextEditingController _emailAddressController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool visible = false;
+   bool rememberMe = false;
   final _formKey = GlobalKey<FormState>();
-  bool _rememberMe = false;
-  bool _obscurePassword = true; 
-   String? email, password;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Text(
-                  "Welcome Back",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+      
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                 SizedBox(height: 20),
+            CustomBackPageIcon(),
+            SizedBox(height: 20),
+                SizedBox(height: 20),
+                Center(
+                  child: CustomText(
+                    data: welcomeBackStr,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 30,
+                  ),
                 ),
-              ),
-              SizedBox(height: 50),
-              Text("Email"),
-              TextFormField(
-                 onChanged: (value) {
-                    email= value;
-                  },
-
-                decoration: InputDecoration(
-                  hintText: "Email Address",
-                  border: OutlineInputBorder(),
-                  filled: true,
-                  fillColor: Colors.grey[200],
+                SizedBox(height: 20),
+                CustomText(
+                  data: emailAddressStr,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
                 ),
-                validator: (value) {
-                  if (value == null || value.isEmpty || !value.contains('@')) {
-                    return 'Please enter a valid email';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 10),
-              Text("Password"),
-              TextFormField(
-                onChanged: (value) {
-                    password= value;
+                CustomTextformfield(
+                  controller: _emailAddressController,
+                  labelText: emailAddressPlaceStr,
+                  validator: (p0) {
+                    if(p0==null||p0.isEmpty){
+                      return validateEmailAddressStr;
+                    }else if(!emailRegex.hasMatch(p0)){
+                      return validateEmailAddressRegexStr;
+                    }
+                    return null;
+                  },),
+                SizedBox(height: 20),
+                CustomText(
+                  data: passwordStr,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                ),
+                CustomTextformfield(
+                  controller: _passwordController,
+                  labelText: passwordPlaceStr,
+                  validator:(p0) {
+                    if(p0==null||p0.isEmpty){
+                      return validatePasswordStr;
+                    }else if(!passwordRegex.hasMatch(p0)){
+                      return validatePasswordRegexStr;
+                    }
+                    return null;
                   },
-                obscureText: _obscurePassword,
-                decoration: InputDecoration(
-                  hintText: "New Password",
-                  border: OutlineInputBorder(),
-                  filled: true,
-                  fillColor: Colors.grey[200],
+                  obscureText: visible ? true : false,
                   suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                    ),
                     onPressed: () {
                       setState(() {
-                        _obscurePassword = !_obscurePassword;
+                        visible = !visible;
                       });
                     },
+                    icon:
+                        visible
+                            ? Icon(Icons.visibility_outlined)
+                            : Icon(Icons.visibility_off_outlined),
                   ),
                 ),
-                validator: (value) {
-                  if (value == null || value.length < 6) {
-                    return 'Password must be at least 6 characters';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: _rememberMe,
-                        onChanged: (value) {
-                          setState(() {
-                            _rememberMe = value!;
-                          });
-                        },
-                      ),
-                      Text("Remember Me"),
-                    ],
-                  ),
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(color: Colors.black),
-                      children: [
-                        TextSpan(
-                          text: "Forgot Password?",
-                          style: TextStyle(
-                            color: Colors.orange,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              // Navigator.push(
-                              //   context,
-                              //   // MaterialPageRoute(
-                              //   //   // builder: (context) => ForgotPasswordScreen(),
-                              //   // ),
-                              // );
-                            },
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  minimumSize: Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                onPressed: () async {
-                  if (_formKey.currentState!.validate()) {
-                    FirebaseFirestore firestore=FirebaseFirestore.instance;
-                    await firestore
 
-                    .collection("Register")
-                    .where("email",isEqualTo: email)
-                    .where("password",isEqualTo: password)
-                    .get()
-                    .then((value) {
-                      if (value.docs.isNotEmpty) {
-                       const snackBar= SnackBar(
-                        content: Text('Logged in successfully'));
-                        ScaffoldMessenger.of(context)
-                        .showMaterialBanner(snackBar);
-                        RouteGenerator.navigateToPage(
-                          context, Routes.HomepageRoute);
-                      }
-                    },
-                    );
-                  }
-                },
-                child: Text(
-                  "Log In",
-                  style: TextStyle(
+                Row(
+                  children: [
+                    Checkbox(value: rememberMe,
+                     onChanged: (bool? value){
+                      setState(() {
+                        rememberMe=value!?true:false;
+                      });
+                     }
+                     ),
+                    CustomText(
+                      data: rememberMeStr,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      color: Colors.white),
-                ),
-              ),
-              SizedBox(
-                height: 18,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Divider(
-                      thickness: 1, // Adjust thickness
-                      color: Colors.grey, // Change color if needed
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text("Or"),
-                  ),
-                  Expanded(
-                    child: Divider(
-                      thickness: 1,
-                      color: Colors.grey,
+                    Spacer(),
+                    CustomText(
+                      data: forgetPasswordStr,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red,
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  InkWell(
-                    onTap: () {
-                      // Implement Google login logic
-                    },
-                    child: Image.asset('assets/images/gp.png', width: 30),
-                  ),
-                  SizedBox(width: 10),
-                ],
-              ),
-              SizedBox(height: 10),
-              Center(
-                child: RichText(
-                  text: TextSpan(
-                    style: TextStyle(color: Colors.black),
-                    children: [
-                      TextSpan(
-                        text: "Don't Have An Account? ",
-                        style: TextStyle(fontWeight: FontWeight.normal),
-                      ),
-                      TextSpan(
-                        text: "Register",
-                        style: TextStyle(
-                          color: Colors.orange,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => RegisterScreen()),
-                            );
-                          },
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
-              ),
-            ],
+                SizedBox(height: 20),
+                CustomElevatedbutton(
+                  onPressed: () {
+                     RouteGenerator.navigateToPage(context, Routes.buttomNavbarRoute);
+                  },
+                  child: CustomText(
+                    data: loginStr,
+                     color: backgroundColor),
+                ),
+                SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(child: Divider()),
+                    Text("Or"),
+                    Expanded(child: Divider()),
+                  ],
+                ),
+                SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    CustomElevatedbutton(
+                      onPressed: () {},
+                      width: MediaQuery.of(context).size.width * 0.25,
+                      backgroundColor:backgroundColor,
+                      child: CustomImageAssets(name: googleLogoPath),
+                    ),
+                    CustomElevatedbutton(
+                      onPressed: () {},
+                      width: MediaQuery.of(context).size.width * 0.25,
+                      backgroundColor: backgroundColor,
+                      child: CustomImageAssets(name: facebookLogoPath,
+                      height: 40,),
+                    ),
+                  ],
+                ),
+                
+                SizedBox(height: 20),
+                 Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomText(data: dontHaveAccountStr),
+                    CustomInkwell(
+                      child: CustomText(
+                        data: registerStr,
+                        color: primaryColor,
+                      ),
+                      onTap: () {
+                        RouteGenerator.navigateToPage(
+                            context, Routes.signupRoute);
+                      },
+                    )
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ),
