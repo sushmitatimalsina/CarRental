@@ -1,8 +1,4 @@
 
-// import 'package:car_rental_system/login.dart';
-// import 'package:car_rental_system/role_selection.dart';
-// import 'package:car_rental_system/signup.dart';
-// import 'package:car_rental_system/welcome.dart';
 import 'package:carrentalsystem/Core/util/route_const.dart';
 import 'package:carrentalsystem/add_car_form.dart';
 import 'package:carrentalsystem/botton_navbar.dart';
@@ -10,6 +6,7 @@ import 'package:carrentalsystem/homePage.dart';
 import 'package:carrentalsystem/letStart.dart';
 import 'package:carrentalsystem/loginpage.dart';
 import 'package:carrentalsystem/registerPage.dart';
+import 'package:carrentalsystem/view_car_list_screen.dart';
 import 'package:flutter/material.dart';
 
 class RouteGenerator {
@@ -32,7 +29,7 @@ class RouteGenerator {
       case Routes.loginRoute:
         return MaterialPageRoute(builder: (_) => const Login());
       case Routes.signupRoute:
-        return MaterialPageRoute(builder: (_) => Signup());
+        return MaterialPageRoute(builder: (_) => const Signup());
       // case Routes.roleSelectionRoute:
       //   return MaterialPageRoute(builder: (_) => const RoleSelection());
       case Routes.getStartedRoute:
@@ -43,6 +40,8 @@ class RouteGenerator {
       return MaterialPageRoute(builder: (_) => const Home());
       case Routes.addCarDetailsRoute:
       return MaterialPageRoute(builder: (_) => const AddCarForm());
+      case Routes.viewCarListRoute:
+      return MaterialPageRoute(builder: (_)=> const ViewCarListScreen() );
       default:
 
         return MaterialPageRoute(

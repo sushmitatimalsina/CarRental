@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class CustomSearchbar extends StatefulWidget {
   String? hintText;
   void Function(String)? onChanged;
-  CustomSearchbar({super.key, this.hintText, this.onChanged});
+  CustomSearchbar({super.key, this.hintText, this.onChanged, required Null Function() onTap, required bool readOnly});
 
   @override
   State<CustomSearchbar> createState() => _CustomSearchbarState();

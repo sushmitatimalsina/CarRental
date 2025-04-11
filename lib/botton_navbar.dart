@@ -35,7 +35,7 @@ class _BottomNavbar1State extends State<BottomNavbar1> {
     const Home(),
     const AddCarForm(),
     const Chatpage(),
-    const Profilepage(),
+    const ProfilePage(),
   ];
   @override
   Widget build(BuildContext context) {

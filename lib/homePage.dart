@@ -1,7 +1,9 @@
 
 import 'package:carrentalsystem/Core/util/color_utils.dart';
 import 'package:carrentalsystem/Core/util/display_snackbar.dart';
-import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/Core/util/route_const.dart';
+import 'package:carrentalsystem/Core/util/route_generator.dart';
+import 'package:carrentalsystem/Core/util/string_utils.dart';
 import 'package:carrentalsystem/model/car.dart';
 import 'package:carrentalsystem/widgets/customText.dart';
 import 'package:carrentalsystem/widgets/custom_caroverview_container.dart';
@@ -143,7 +145,11 @@ TopBrandCars(
                      Flexible(
                       flex: 6,
                        child: CustomSearchbar(
+                        readOnly: true,
                         hintText: searchCarBarStr,
+                         onTap: (){
+                          RouteGenerator.navigateToPage(context, Routes.viewCarListRoute );
+                         },
                        ),
                      ),
                      SizedBox(
@@ -174,11 +180,11 @@ TopBrandCars(
                   height: 10,
                 ),
                   SizedBox(
-                    height: MediaQuery.of(context).size.height*0.13,
+                    height: MediaQuery.of(context).size.height*0.20,
                     width: MediaQuery.of(context).size.width,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: topBrandsStr.length,
+                      itemCount: topBrandsCarsList.length,
                       itemBuilder: (context,index){
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -187,7 +193,7 @@ TopBrandCars(
                           CircleAvatar(
                             radius: 35,
                             backgroundColor:const Color.fromARGB(97, 223, 176, 176) ,
-                            child: Image.network(topBrandsCarsList[index].image),
+                            backgroundImage: NetworkImage(topBrandsCarsList[index].image)
                           ),
                           SizedBox(
                             height: 2,
@@ -233,6 +239,9 @@ TopBrandCars(
                           carType: carsList[index].carType ?? "",
                           numberOfPeople: carsList[index].passengerCapacity ?? "",
                           price: carsList[index].rentPrice ?? "",
+                          onPressed: (){
+
+                          },
 );
                     }
                     ),

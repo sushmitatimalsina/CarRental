@@ -4,6 +4,7 @@ import 'package:carrentalsystem/Core/util/display_snackbar.dart';
 import 'package:carrentalsystem/Core/util/hide_keyBoard.dart';
 import 'package:carrentalsystem/Core/util/spin_kit.dart';
 import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/Core/util/string_utils.dart';
 import 'package:carrentalsystem/model/car.dart';
 import 'package:carrentalsystem/widgets/customText.dart';
 import 'package:carrentalsystem/widgets/custom_back_page.dart';
@@ -216,6 +217,8 @@ class _AddCarFormState extends State<AddCarForm> {
                     });
                   }
                 },
+                borderColor: Colors.white,
+                foregroundColor: Colors.white,
                 child: const Text(submitStr),
               ),
             ],

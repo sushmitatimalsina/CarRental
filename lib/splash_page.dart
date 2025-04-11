@@ -2,6 +2,7 @@
 import 'package:carrentalsystem/Core/util/route_const.dart';
 import 'package:carrentalsystem/Core/util/route_generator.dart';
 import 'package:carrentalsystem/Core/util/string_const.dart';
+import 'package:carrentalsystem/Core/util/string_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +19,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     // Navigate to next screen after 3 seconds
-    Future.delayed(const Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 5), () {
       RouteGenerator.navigateToPage(context, Routes.getStartedRoute);
     });
   }
