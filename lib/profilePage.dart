@@ -1,4 +1,3 @@
-
 import 'package:carrentalsystem/Core/util/color_utils.dart';
 import 'package:carrentalsystem/Core/util/dialog_box.dart';
 import 'package:carrentalsystem/Core/util/route_const.dart';
@@ -12,7 +11,6 @@ import 'package:carrentalsystem/widgets/padding_for_all_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -39,21 +37,32 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 CustomText(
-                  data: "Robert Albert",
+                  data: "Sushmita",
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
                 ),
-                CustomText(data: "manira2061@gmail.com", color: greyColor),
+                CustomText(
+                    data: "sushmitatimalsina@gmail.com", color: greyColor),
                 CustomSizedBox(height: 0.03),
                 CustomProfileOptionsButton(
                   icon: Icons.edit,
                   data: editProfileStr,
-                  onPressed: () {},
+                  onPressed: () {
+                    RouteGenerator.navigateToPage(
+                      context,
+                      Routes.signupRoute,
+                    );
+                  },
                 ),
                 CustomProfileOptionsButton(
                   icon: Icons.add_box_rounded,
                   data: addCarDetailsStr,
-                  onPressed: () {},
+                  onPressed: () {
+                    RouteGenerator.navigateToPage(
+                      context,
+                      Routes.addCarDetailsRoute,
+                    );
+                  },
                 ),
                 CustomProfileOptionsButton(
                   icon: FontAwesomeIcons.car,
@@ -90,10 +99,10 @@ class _ProfilePageState extends State<ProfilePage> {
                   data: logoutStr,
                   onPressed: () {
                     DialogBox.showConfirmBox(
-                      context: context, 
-                      title: logoutStr, 
-                      message: logoutConfirmStr, 
-                      onOkPressed: (){});
+                        context: context,
+                        title: logoutStr,
+                        message: logoutConfirmStr,
+                        onOkPressed: () {});
                   },
                 ),
               ],

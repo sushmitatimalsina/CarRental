@@ -5,6 +5,7 @@ import 'package:carrentalsystem/botton_navbar.dart';
 import 'package:carrentalsystem/homePage.dart';
 import 'package:carrentalsystem/letStart.dart';
 import 'package:carrentalsystem/loginpage.dart';
+import 'package:carrentalsystem/model/car.dart';
 import 'package:carrentalsystem/registerPage.dart';
 import 'package:carrentalsystem/view_car_list_screen.dart';
 import 'package:flutter/material.dart';
@@ -38,10 +39,11 @@ class RouteGenerator {
       return MaterialPageRoute(builder: (_) => const BottomNavbar1());
       case Routes.homeRoute:
       return MaterialPageRoute(builder: (_) => const Home());
-      case Routes.addCarDetailsRoute:
-      return MaterialPageRoute(builder: (_) => const AddCarForm());
+     case Routes.addCarDetailsRoute:
+      return MaterialPageRoute(builder: (_) =>  AddCarForm(car: settings.arguments as Car,));
       case Routes.viewCarListRoute:
       return MaterialPageRoute(builder: (_)=> const ViewCarListScreen() );
+      
       default:
 
         return MaterialPageRoute(

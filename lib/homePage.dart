@@ -180,7 +180,7 @@ TopBrandCars(
                   height: 10,
                 ),
                   SizedBox(
-                    height: MediaQuery.of(context).size.height*0.20,
+                    height: MediaQuery.of(context).size.height*0.16,
                     width: MediaQuery.of(context).size.width,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,

@@ -3,7 +3,6 @@
 import 'package:carrentalsystem/Core/util/display_snackbar.dart';
 import 'package:carrentalsystem/Core/util/hide_keyBoard.dart';
 import 'package:carrentalsystem/Core/util/spin_kit.dart';
-import 'package:carrentalsystem/Core/util/string_const.dart';
 import 'package:carrentalsystem/Core/util/string_utils.dart';
 import 'package:carrentalsystem/model/car.dart';
 import 'package:carrentalsystem/widgets/customText.dart';
@@ -18,7 +17,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class AddCarForm extends StatefulWidget {
-  const AddCarForm({super.key});
+  Car? car;
+   AddCarForm({super.key,this.car});
 
   @override
   State<AddCarForm> createState() => _AddCarFormState();
@@ -39,6 +39,19 @@ class _AddCarFormState extends State<AddCarForm> {
   bool loader = false;
   // Global key for form validation
   final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+ if(widget.car!=null){
+  _carNameController.text=widget.car?.carName ?? "";
+  _carBrandController.text=widget.car?.carBrand ?? "";
+  _carTypeController.text=widget.car?.carType ?? "";
+  _passengerCapacityController.text=widget.car?.passengerCapacity ?? "";
+  _fuelCapacityController.text=widget.car?.fuelCapacity ?? "";
+  _priceController.text=widget.car?.rentPrice ?? "";
+ }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +122,7 @@ class _AddCarFormState extends State<AddCarForm> {
                   // Car Type Field
                   Expanded(
                     child: CustomDropdown(
+                     value: _carTypeController.text,
                       dropDownItemList: carType,
                       labelText: carTypeLabelStr,
                       hintText: carTypeHintStr,
@@ -188,16 +202,15 @@ class _AddCarFormState extends State<AddCarForm> {
                     });
                     HideKeyboard.hideKeyboard(context);
                     Future.delayed(Duration(seconds: 2),()async{
-                      Car obj= Car(carName: _carNameController.text);
-                    //   var carDetails = {
-                    //   "carName": _carNameController.text,
-                    //   "carBrand": _carBrandController.text,
-                    //   "carType": _carTypeController.text,
-                    //   "passengerCapacity": _passengerCapacityController.text,
-                    //   "fuelCapacity": _fuelCapacityController.text,
-                    //   "rentPrice": _priceController.text,
-                    // };
-                    // print(carDetails);
+                      Car obj= Car(
+                        carName: _carNameController.text, 
+                        carBrand: _carBrandController.text, 
+                        carType: _carTypeController.text,
+                        passengerCapacity: _passengerCapacityController.text,
+                        fuelCapacity: _fuelCapacityController.text,
+                        rentPrice: _priceController.text
+                        );
+                    
                     try {
                       FirebaseFirestore firebaseFirestore =
                           FirebaseFirestore.instance;
@@ -217,8 +230,6 @@ class _AddCarFormState extends State<AddCarForm> {
                     });
                   }
                 },
-                borderColor: Colors.white,
-                foregroundColor: Colors.white,
                 child: const Text(submitStr),
               ),
             ],
