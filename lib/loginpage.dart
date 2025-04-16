@@ -1,4 +1,3 @@
-
 import 'package:carrentalsystem/Core/util/color_utils.dart';
 import 'package:carrentalsystem/Core/util/route_const.dart';
 import 'package:carrentalsystem/Core/util/route_generator.dart';
@@ -24,23 +23,22 @@ class _LoginState extends State<Login> {
   final TextEditingController _emailAddressController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool visible = false;
-   bool rememberMe = false;
+  bool rememberMe = false;
   final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: Form(
         key: _formKey,
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(10.0),
             child: Column(
-             crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 SizedBox(height: 20),
-            CustomBackPageIcon(),
-            SizedBox(height: 20),
+                SizedBox(height: 20),
+                CustomBackPageIcon(),
+                SizedBox(height: 20),
                 SizedBox(height: 20),
                 Center(
                   child: CustomText(
@@ -59,13 +57,14 @@ class _LoginState extends State<Login> {
                   controller: _emailAddressController,
                   labelText: emailAddressPlaceStr,
                   validator: (p0) {
-                    if(p0==null||p0.isEmpty){
+                    if (p0 == null || p0.isEmpty) {
                       return validateEmailAddressStr;
-                    }else if(!emailRegex.hasMatch(p0)){
+                    } else if (!emailRegex.hasMatch(p0)) {
                       return validateEmailAddressRegexStr;
                     }
                     return null;
-                  },),
+                  },
+                ),
                 SizedBox(height: 20),
                 CustomText(
                   data: passwordStr,
@@ -75,37 +74,35 @@ class _LoginState extends State<Login> {
                 CustomTextformfield(
                   controller: _passwordController,
                   labelText: passwordPlaceStr,
-                  validator:(p0) {
-                    if(p0==null||p0.isEmpty){
+                  validator: (p0) {
+                    if (p0 == null || p0.isEmpty) {
                       return validatePasswordStr;
-                    }else if(!passwordRegex.hasMatch(p0)){
+                    } else if (!passwordRegex.hasMatch(p0)) {
                       return validatePasswordRegexStr;
                     }
                     return null;
                   },
-                  obscureText: visible ? true : false,
+                  obscureText: visible ? false : true,
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
                         visible = !visible;
                       });
                     },
-                    icon:
-                        visible
-                            ? Icon(Icons.visibility_outlined)
-                            : Icon(Icons.visibility_off_outlined),
+                    icon: visible
+                        ? Icon(Icons.visibility_outlined)
+                        : Icon(Icons.visibility_off_outlined),
                   ),
                 ),
-
                 Row(
                   children: [
-                    Checkbox(value: rememberMe,
-                     onChanged: (bool? value){
-                      setState(() {
-                        rememberMe=value!?true:false;
-                      });
-                     }
-                     ),
+                    Checkbox(
+                        value: rememberMe,
+                        onChanged: (bool? value) {
+                          setState(() {
+                            rememberMe = value! ? true : false;
+                          });
+                        }),
                     CustomText(
                       data: rememberMeStr,
                       fontSize: 15,
@@ -123,11 +120,10 @@ class _LoginState extends State<Login> {
                 SizedBox(height: 20),
                 CustomElevatedbutton(
                   onPressed: () {
-                     RouteGenerator.navigateToPage(context, Routes.buttomNavbarRoute);
+                    RouteGenerator.navigateToPage(
+                        context, Routes.buttomNavbarRoute);
                   },
-                  child: CustomText(
-                    data: loginStr,
-                     color: backgroundColor),
+                  child: CustomText(data: loginStr, color: backgroundColor),
                 ),
                 SizedBox(height: 20),
                 Row(
@@ -144,21 +140,22 @@ class _LoginState extends State<Login> {
                     CustomElevatedbutton(
                       onPressed: () {},
                       width: MediaQuery.of(context).size.width * 0.25,
-                      backgroundColor:backgroundColor,
+                      backgroundColor: backgroundColor,
                       child: CustomImageAssets(name: googleLogoPath),
                     ),
                     CustomElevatedbutton(
                       onPressed: () {},
                       width: MediaQuery.of(context).size.width * 0.25,
                       backgroundColor: backgroundColor,
-                      child: CustomImageAssets(name: facebookLogoPath,
-                      height: 40,),
+                      child: CustomImageAssets(
+                        name: facebookLogoPath,
+                        height: 40,
+                      ),
                     ),
                   ],
                 ),
-                
                 SizedBox(height: 20),
-                 Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CustomText(data: dontHaveAccountStr),

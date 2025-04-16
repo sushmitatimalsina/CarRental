@@ -23,7 +23,7 @@ class Car {
       this.fuelCapacity,
       this.rentPrice,
       this.rating,
-      this.userId,
+      this.userId, 
       this.username,
       this.imageUrl});
 
